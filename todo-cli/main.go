@@ -1,23 +1,29 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 	"strings"
 )
 
 func main() {
-	var id int
-	var name string
+	reader := bufio.NewReader(os.Stdin)
+    var id int
 	var done bool
-	var variant string
+    var variant string
+    
 
 	for {
 
 		fmt.Println("Enter task id:")
 		fmt.Scanln(&id)
+		
+		
 
 		fmt.Println("Enter task name:")
-		fmt.Scanln(&name)
+		name,_ := reader.ReadString('\n')
+		name = strings.TrimSpace(name)
 
 		fmt.Println("Enter true or false:")
 		fmt.Scanln(&done)
